@@ -1,0 +1,6 @@
+@EWBMSAPI_HostAddress = http://localhost:5167
+
+GET {{EWBMSAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

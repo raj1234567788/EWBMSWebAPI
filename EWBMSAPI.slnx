@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="EWBMSAPI.Authentication/EWBMSAPI.Authentication.csproj" Id="d2a102b6-4bf8-4a34-8881-ff9e3f830e9d" />
+  <Project Path="EWBMSAPI.Data/EWBMSAPI.Data.csproj" Id="2760ce07-0eba-4996-8035-3bd5d226f3d6" />
+  <Project Path="EWBMSAPI.Database/EWBMSAPI.Database.csproj" Id="401e8c33-40e0-45ff-b016-1016b99612f4" />
+  <Project Path="EWBMSAPI.Helper/EWBMSAPI.Helper.csproj" Id="e1b1273f-e363-491d-b689-e1231733a733" />
+  <Project Path="EWBMSAPI.Models/EWBMSAPI.Models.csproj" Id="132c24cd-e287-40da-a6a2-f7aba560c98e" />
+  <Project Path="EWBMSAPI.Service/EWBMSAPI.Service.csproj" Id="4bda2e8f-d5ec-40c5-a447-c9fa29e25726" />
+  <Project Path="EWBMSAPI/EWBMSAPI.csproj" />
+</Solution>
