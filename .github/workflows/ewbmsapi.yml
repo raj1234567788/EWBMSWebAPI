@@ -1,0 +1,43 @@
+name: Build and Test All .NET Core APIs
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  BUILD_CONFIGURATION: Release
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - src/EWBMSWebAPI/EWBMSWebAPI.csproj
+
+    steps:
+      - name: Checkout EWBMSWebAPI code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: 'nuget'
+
+      - name: Restore dependencies
+        run: dotnet restore ${{ matrix.project }}
+
+      - name: Build API project
+        run: dotnet build ${{ matrix.project }} --no-restore --configuration ${{ env.BUILD_CONFIGURATION }}
+
+      - name: Run tests (if test project exists)
+        run: dotnet test --no-build --configuration ${{ env.BUILD_CONFIGURATION }}
+
+      - name: Publish API artifact on main push
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: dotnet publish ${{ matrix.project }} --no-build --configuration ${{ env.BUILD_CONFIGURATION }} -o ./publish/${{ github.run_id }}
