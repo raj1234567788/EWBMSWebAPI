@@ -21,5 +21,11 @@ namespace EWBMSAPI.Controllers
         {
             return Ok(await _service.Login(model));
         }
+        [HttpGet]
+        [Route("GetDara")]
+        public async Task<IActionResult> GetDara()
+        {
+            return Ok("Hi Rajesh Kumar");
+        }
     }
 }

@@ -56,7 +56,7 @@ namespace EWBMSAPI.Data
                 return new BaseResponseModel
                 {
                     IsSuccess = false,
-                    Message = "Something went wrong",
+                    Message = "Something went wrong "+ex.Message,
                     Data = null
                 };
             }

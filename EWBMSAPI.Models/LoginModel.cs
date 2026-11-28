@@ -8,5 +8,6 @@ namespace EWBMSAPI.Models
     {
         public string mobilenumber { get; set; }
         public string password { get; set; }
+
     }
 }
