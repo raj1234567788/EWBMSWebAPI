@@ -1,4 +1,4 @@
-name: EWBMSWebAPI CI (.NET 10)
+name: EWBMSAPI CI (.NET 10)
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 env:
   DOTNET_VERSION: "10.0.x"
-  PROJECT_PATH: "EWBMSWebAPI.csproj"
+  PROJECT_PATH: "EWBMSAPI.csproj"
   BUILD_CONFIGURATION: "Release"
 
 jobs:
@@ -40,5 +40,5 @@ jobs:
       - name: Upload published API artifact
         uses: actions/upload-artifact@v4
         with:
-          name: EWBMSWebAPI-publish
+          name: EWBMSAPI-publish
           path: ./publish
