@@ -28,11 +28,6 @@ namespace EWBMSAPI.Controllers
             return Ok("Hi Rajesh Kumar");
         }
 
-        [HttpGet]
-        [Route("UserDara")]
-        public async Task<IActionResult> UserDara()
-        {
-            return Ok("Hi Rajesh Kumar UserDara");
-        }
+       
     }
 }
