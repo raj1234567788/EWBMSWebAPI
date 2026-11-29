@@ -1,15 +1,16 @@
+
 name: EWBMSAPI CI (.NET 10)
 
 on:
   push:
-    branches: [ "main", "develop" ]
+    branches: ["main", "develop"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 env:
   DOTNET_VERSION: "10.0.x"
-  PROJECT_PATH: "EWBMSAPI.csproj"
+  PROJECT_PATH: "EWBMSAPI/EWBMSAPI.csproj"
   BUILD_CONFIGURATION: "Release"
 
 jobs:
@@ -27,6 +28,12 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Check project file
+        run: |
+          pwd
+          ls -la
+          find . -name "*.csproj"
 
       - name: Restore dependencies
         run: dotnet restore "${{ env.PROJECT_PATH }}"
