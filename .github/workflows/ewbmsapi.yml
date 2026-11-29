@@ -9,7 +9,7 @@ on:
 
 env:
   DOTNET_VERSION: "10.0.x"
-  PROJECT_PATH: "EWBMSWebAPI/EWBMSWebAPI.csproj"
+  PROJECT_PATH: "EWBMSWebAPI.csproj"
   BUILD_CONFIGURATION: "Release"
 
 jobs:
