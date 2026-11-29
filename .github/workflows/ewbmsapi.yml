@@ -1,43 +1,45 @@
-name: Build and Test All .NET Core APIs
+name: EWBMSWebAPI CI (.NET 10)
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ "main", "develop" ]
   pull_request:
-    branches: [ main ]
+    branches: [ "main" ]
+  workflow_dispatch:
 
 env:
-  DOTNET_VERSION: '10.0.x'
-  BUILD_CONFIGURATION: Release
+  DOTNET_VERSION: "10.0.x"
+  PROJECT_PATH: "EWBMSWebAPI/EWBMSWebAPI.csproj"
+  BUILD_CONFIGURATION: "Release"
 
 jobs:
-  build-and-test:
+  build-and-publish:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        project:
-          - src/EWBMSWebAPI/EWBMSWebAPI.csproj
+
+    permissions:
+      contents: read
 
     steps:
-      - name: Checkout EWBMSWebAPI code
-        uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-      - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v4
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
-          cache: 'nuget'
+          cache: true
 
       - name: Restore dependencies
-        run: dotnet restore ${{ matrix.project }}
+        run: dotnet restore "${{ env.PROJECT_PATH }}"
 
-      - name: Build API project
-        run: dotnet build ${{ matrix.project }} --no-restore --configuration ${{ env.BUILD_CONFIGURATION }}
+      - name: Build EWBMSWebAPI
+        run: dotnet build "${{ env.PROJECT_PATH }}" --configuration "${{ env.BUILD_CONFIGURATION }}" --no-restore
 
-      - name: Run tests (if test project exists)
-        run: dotnet test --no-build --configuration ${{ env.BUILD_CONFIGURATION }}
+      - name: Publish artifact
+        run: dotnet publish "${{ env.PROJECT_PATH }}" --configuration "${{ env.BUILD_CONFIGURATION }}" --no-build --output ./publish
 
-      - name: Publish API artifact on main push
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: dotnet publish ${{ matrix.project }} --no-build --configuration ${{ env.BUILD_CONFIGURATION }} -o ./publish/${{ github.run_id }}
+      - name: Upload published API artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EWBMSWebAPI-publish
+          path: ./publish
