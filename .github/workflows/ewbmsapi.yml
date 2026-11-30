@@ -15,7 +15,7 @@ env:
   DOTNET_VERSION: "10.0.x"
   PROJECT_PATH: "EWBMSAPI/EWBMSAPI.csproj"
   BUILD_CONFIGURATION: "Release"
-  AZURE_WEBAPP_NAME: "YOUR-AZURE-APP-NAME"
+  AZURE_WEBAPP_NAME: "ewbms"
 
 jobs:
   build-and-deploy:
