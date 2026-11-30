@@ -48,4 +48,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: EWBMSAPI-publish
-          path: ./publish
+          publish-profile: ${{ secrets.EWBMS_WEBAPI_PUBLISH_PROFILE }}
+          package: "./publish"
