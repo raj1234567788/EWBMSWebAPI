@@ -3,18 +3,22 @@ name: EWBMSAPI CI (.NET 10)
 
 on:
   push:
-    branches: ["main", "develop"]
+    branches:
+      - main
+      - develop
   pull_request:
-    branches: ["main"]
+    branches:
+      - main
   workflow_dispatch:
 
 env:
   DOTNET_VERSION: "10.0.x"
   PROJECT_PATH: "EWBMSAPI/EWBMSAPI.csproj"
   BUILD_CONFIGURATION: "Release"
+  AZURE_WEBAPP_NAME: "YOUR-AZURE-APP-NAME"
 
 jobs:
-  build-and-publish:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     permissions:
@@ -38,16 +42,21 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore "${{ env.PROJECT_PATH }}"
 
-      - name: Build EWBMSWebAPI
-        run: dotnet build "${{ env.PROJECT_PATH }}" --configuration "${{ env.BUILD_CONFIGURATION }}" --no-restore
+      - name: Build EWBMSAPI
+        run: dotnet build "${{ env.PROJECT_PATH }}" \
+          --configuration "${{ env.BUILD_CONFIGURATION }}" \
+          --no-restore
 
-      - name: Publish artifact
-        run: dotnet publish "${{ env.PROJECT_PATH }}" --configuration "${{ env.BUILD_CONFIGURATION }}" --no-build --output ./publish
+      - name: Publish EWBMSAPI
+        run: dotnet publish "${{ env.PROJECT_PATH }}" \
+          --configuration "${{ env.BUILD_CONFIGURATION }}" \
+          --no-build \
+          --output ./publish
 
-      - name: Upload published API artifact
-        uses: actions/upload-artifact@v4
+      - name: Deploy to Azure App Service
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: azure/webapps-deploy@v3
         with:
-          name: EWBMSAPI-publish
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
           publish-profile: ${{ secrets.EWBMS_WEBAPI_PUBLISH_PROFILE }}
-          package: "./publish"
-          path: ./publish
+          package: ./publish
