@@ -50,3 +50,4 @@ jobs:
           name: EWBMSAPI-publish
           publish-profile: ${{ secrets.EWBMS_WEBAPI_PUBLISH_PROFILE }}
           package: "./publish"
+          path: ./publish
