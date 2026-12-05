@@ -11,10 +11,19 @@ builder.Services.AddSwaggerGen();
 
 // Register application dependencies
 builder.Services.AddApplicationServices();
-
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngularDev", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200", "https://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 var app = builder.Build();
 
 // Enable Swagger
+app.UseCors("AllowAngularDev");
 app.UseSwagger();
 
 app.UseSwaggerUI();
@@ -32,32 +41,3 @@ app.MapGet("/", () => Results.Ok(new
 }));
 
 app.Run();
-
-
-//using EWBMSAPI.DependencyInjection;
-
-//var builder = WebApplication.CreateBuilder(args);
-
-//// Add services
-//builder.Services.AddControllers();
-
-//builder.Services.AddEndpointsApiExplorer();
-//builder.Services.AddSwaggerGen();
-//builder.Services.AddApplicationServices();
-
-//var app = builder.Build();
-
-//// Configure HTTP pipeline
-//if (app.Environment.IsDevelopment())
-//{
-//    app.UseSwagger();
-//    app.UseSwaggerUI();
-//}
-
-//app.UseHttpsRedirection();
-
-//app.UseAuthorization();
-
-//app.MapControllers();
-
-//app.Run();
