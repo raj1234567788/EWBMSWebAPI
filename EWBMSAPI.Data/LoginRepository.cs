@@ -62,5 +62,59 @@ namespace EWBMSAPI.Data
             }
         }
 
+        public async Task<BaseResponseModel> LoginWeb(LoginModel model)
+        {
+            try
+            {
+                if ((model.mobilenumber == "") || (string.IsNullOrEmpty(model.mobilenumber)) || (model.mobilenumber.ToString().Length == 0))
+                {
+                    return new BaseResponseModel
+                    {
+                        IsSuccess = false,
+                        Message = "Please enter mobile number",
+                        Data = null
+                    };
+                }
+                else if ((model.password == "") || (string.IsNullOrEmpty(model.password)) || (model.password.ToString().Length == 0))
+                {
+                    return new BaseResponseModel
+                    {
+                        IsSuccess = false,
+                        Message = "Please enter password",
+                        Data = null
+                    };
+                }
+                else
+                {
+                    if (model.mobilenumber == "9891196603" && model.password == "rajesh12345")
+                    {
+                        return new BaseResponseModel
+                        {
+                            IsSuccess = true,
+                            Message = "Login successful",
+                            Data = model
+                        };
+                    }
+                    else
+                    {
+                        return new BaseResponseModel
+                        {
+                            IsSuccess = true,
+                            Message = "Invailid credential",
+                            Data = null
+                        };
+                    }
+                }
+            }
+            catch (Exception ex) 
+            {
+                return new BaseResponseModel
+                {
+                    IsSuccess = true,
+                    Message = ex.Message,
+                    Data = null
+                };
+            }
+        }
     }
 }

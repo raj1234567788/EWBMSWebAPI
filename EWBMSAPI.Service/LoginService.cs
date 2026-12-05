@@ -16,5 +16,10 @@ namespace EWBMSAPI.Service
         {
             return await _repo.Login(model);
         }
+
+        public async Task<BaseResponseModel> LoginWeb(LoginModel model)
+        {
+           return await _repo.LoginWeb(model);
+        }
     }
 }

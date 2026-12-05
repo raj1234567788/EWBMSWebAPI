@@ -28,6 +28,11 @@ namespace EWBMSAPI.Controllers
             return Ok("Hi Rajesh Kumar");
         }
 
-       
+        [HttpPost]
+        [Route("LoginWeb")]
+        public async Task<IActionResult> LoginWeb(LoginModel model)
+        {
+            return Ok(await _service.LoginWeb(model));
+        }
     }
 }

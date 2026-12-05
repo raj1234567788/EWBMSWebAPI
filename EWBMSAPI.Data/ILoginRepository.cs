@@ -8,5 +8,6 @@ namespace EWBMSAPI.Data
     public interface ILoginRepository
     {
         Task<BaseResponseModel> Login(LoginModel model);
+        Task<BaseResponseModel> LoginWeb(LoginModel model);
     }
 }
