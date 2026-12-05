@@ -99,7 +99,7 @@ namespace EWBMSAPI.Data
                     {
                         return new BaseResponseModel
                         {
-                            IsSuccess = true,
+                            IsSuccess = false,
                             Message = "Invailid credential",
                             Data = null
                         };
@@ -110,7 +110,7 @@ namespace EWBMSAPI.Data
             {
                 return new BaseResponseModel
                 {
-                    IsSuccess = true,
+                    IsSuccess = false,
                     Message = ex.Message,
                     Data = null
                 };
